@@ -47,3 +47,13 @@ Find out whether a model trained at some hospitals still works at a hospital it 
 **Tradeoff:** We lose some useful medical information, which may lower the score at Cleveland.
 
 **What counts as disease:** `num` of 1 or more. The model predicts yes or no, not how severe it is.
+
+## Start with logistic regression and simple fill-ins (2026-12-25)
+
+**Decision:** The first model is logistic regression. Blank numbers are filled with the median and blank categories with the most common answer, both worked out from the training patients only.
+
+**Why:** It is easy to explain, suits a small dataset, and gives a simple score for more complex models to beat.
+
+**Options not chosen for now:** Random forest and XGBoost (can find more complicated patterns, but are harder to explain and can more easily pick up quirks of the training hospitals).
+
+**Tradeoff:** It can miss more complicated patterns, and every Swiss patient gets the same cholesterol value.

@@ -67,3 +67,11 @@ Find out whether a model trained at some hospitals still works at a hospital it 
 **Options not chosen:** Accuracy only (hides which mistakes are made) and the ranking score only (doesn't say how many sick patients are missed).
 
 **Tradeoff:** There are more numbers to explain. If we move the 50% line later, we must choose it using training patients only.
+
+## Investigate the VA before trying another model (2026-12-25)
+
+**Decision:** Look into why the model wrongly flags 29 of 51 healthy VA patients, before comparing models or building the app.
+
+**What we found:** Healthy VA patients look like sick patients at the other hospitals: older, mostly male, with lower maximum heart rates and more often no chest pain. Maximum heart rate is also no longer a useful clue there. Missing exercise results don't explain the false alarms.
+
+**Limits:** There are only 51 healthy VA patients, so these are likely reasons, not proof. We did not change the model, so the VA still counts as unseen.

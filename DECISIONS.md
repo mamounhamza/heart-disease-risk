@@ -57,3 +57,13 @@ Find out whether a model trained at some hospitals still works at a hospital it 
 **Options not chosen for now:** Random forest and XGBoost (can find more complicated patterns, but are harder to explain and can more easily pick up quirks of the training hospitals).
 
 **Tradeoff:** It can miss more complicated patterns, and every Swiss patient gets the same cholesterol value.
+
+## Score with sick caught, healthy cleared and a ranking score (2026-12-25)
+
+**Decision:** Report three scores: sick patients caught (sensitivity), healthy patients cleared (specificity) and how well the model ranks sick above healthy patients (AUC). Always show the number of patients behind them. Start by calling a probability of 50% or higher "disease".
+
+**Why:** This shows both kinds of mistake. Accuracy alone would mislead us, because always saying "disease" would score 93% on Switzerland.
+
+**Options not chosen:** Accuracy only (hides which mistakes are made) and the ranking score only (doesn't say how many sick patients are missed).
+
+**Tradeoff:** There are more numbers to explain. If we move the 50% line later, we must choose it using training patients only.

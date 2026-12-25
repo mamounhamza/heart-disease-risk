@@ -35,3 +35,15 @@ Find out whether a model trained at some hospitals still works at a hospital it 
 **Options not chosen:** Training on Cleveland only (depends on Cleveland being typical) and hiding one hospital (one hospital could be unusually easy or hard).
 
 **Tradeoff:** There are four sets of results to explain, and Switzerland's will be shaky because it has only 8 healthy patients.
+
+## Leave out `ca`, `thal` and `slope` (2026-12-25)
+
+**Decision:** The model uses 10 columns: age, sex, chest pain type, resting blood pressure, cholesterol, fasting blood sugar, resting ECG, maximum heart rate, chest pain with exercise, and `oldpeak`. It never sees the patient id or hospital name.
+
+**Why:** The three dropped columns are mostly blank outside Cleveland. For example, `ca` is at least 96% blank at the other three hospitals. Filling them in would mean mostly guesses, and could tell the model which hospital a patient came from.
+
+**Options not chosen:** Keeping all 13 columns (too many guesses) and keeping only 7 basics (loses the exercise test results).
+
+**Tradeoff:** We lose some useful medical information, which may lower the score at Cleveland.
+
+**What counts as disease:** `num` of 1 or more. The model predicts yes or no, not how severe it is.

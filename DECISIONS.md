@@ -25,3 +25,13 @@ Find out whether a model trained at some hospitals still works at a hospital it 
 **Tradeoff:** The app and the analysis can share one version of the code, but there are two files to keep up to date.
 
 **Included in this step:** The one blood pressure of 0 (id 754, VA Long Beach) is also treated as missing, for the same reason as cholesterol.
+
+## Each hospital takes a turn as the unseen one (2026-12-25)
+
+**Decision:** Train on three hospitals and test on the fourth, then repeat until each hospital has been the unseen one. In each round, also hold back 20% of patients from the three training hospitals.
+
+**Why:** This gives four answers instead of one, so we can see where the model works and where it fails. The held-back patients show how the model does at familiar hospitals, which is what the unseen score is compared with.
+
+**Options not chosen:** Training on Cleveland only (depends on Cleveland being typical) and hiding one hospital (one hospital could be unusually easy or hard).
+
+**Tradeoff:** There are four sets of results to explain, and Switzerland's will be shaky because it has only 8 healthy patients.

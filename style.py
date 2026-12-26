@@ -2,7 +2,7 @@
 
 PAGE_STYLE = """
 <style>
-.block-container { max-width: 1120px; padding-top: 2.5rem; }
+.block-container { max-width: 1120px; padding-top: 4.5rem; }  /* Clears Streamlit's top bar on the live app. */
 h1 { font-size: clamp(1.8rem, 5vw, 2.35rem) !important; }
 .card { background: #141B2D; border: 1px solid #2A3550; border-radius: 14px;
   padding: 18px 20px; height: 100%; box-sizing: border-box; color: #E8ECF5; }

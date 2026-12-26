@@ -2,6 +2,8 @@
 
 **Sometimes.** I trained a model at three hospitals, tested it on a fourth, and repeated that until each hospital had been the unseen one. It held up at two hospitals and struggled at the other two. It also missed more sick women than sick men.
 
+**[Try the live app](https://heart-disease-new-hospital.streamlit.app/)** or read the [one-page validation report](VALIDATION.md).
+
 ![The app's "Unseen hospitals" page. The model holds up at Cleveland and Hungary and struggles at Switzerland and VA Long Beach.](images/unseen-hospitals.jpg)
 
 *A hospital "struggles" when the model gets more than 1 in 3 of its sick or healthy patients wrong. That's my own rule, not a medical standard.*
@@ -55,7 +57,7 @@ The [validation report](VALIDATION.md) covers the methods, results and limits on
 
 ## Run it yourself
 
-You need Python 3.9. From the project folder:
+I built it with Python 3.9, and the live app runs on 3.12. From the project folder:
 
 ```bash
 python3 -m venv .venv

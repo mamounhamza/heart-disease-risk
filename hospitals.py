@@ -3,6 +3,7 @@
 import streamlit as st
 
 from evaluate import unseen_risks
+from ranges import share_range
 from style import meter
 
 # Our own rule: a hospital "struggles" when more than 1 in 3 of its sick
@@ -37,10 +38,10 @@ def hospital_card(name, row):
     )
     return (
         f'<div class="card"><div class="top"><h4>{name}</h4>{chip}</div>'
-        + meter("Sick patients caught", row["caught"])
-        + meter("Healthy patients cleared", row["cleared"])
-        + f'<p class="muted" style="margin:14px 0 0">{row["sick"]:.0f} sick, '
-        f'{row["healthy"]:.0f} healthy</p></div>'
+        + meter("Sick patients caught", row["caught"], *share_range(row["caught"] * row["sick"], row["sick"]))
+        + meter("Healthy patients cleared", row["cleared"], *share_range(row["cleared"] * row["healthy"], row["healthy"]))
+        + f'<p class="muted" style="margin:14px 0 0">Tested on {row["sick"]:.0f} sick and '
+        f'{row["healthy"]:.0f} healthy patients</p></div>'
     )
 
 
@@ -65,7 +66,8 @@ def show_hospitals():
     st.html(f'<div class="cards">{cards}</div>')
     st.caption(
         "A hospital \"struggles\" when the model gets more than 1 in 3 of its sick or healthy "
-        "patients wrong. That's this project's own rule, not a medical standard."
+        "patients wrong. That's this project's own rule, not a medical standard. \"Likely\" shows "
+        "how far a score could move with different patients from the same hospital (a 95% range)."
     )
 
     st.subheader("What I found")
@@ -75,6 +77,6 @@ def show_hospitals():
         + finding("Too many false alarms at the VA", "Its healthy patients look like sick patients elsewhere: older, mostly male, with lower maximum heart rates.")
         + finding("Sick women are missed more", "At 50%, the model caught 62% of sick women (31 of 50) but 85% of sick men.")
         + finding("Its percentages are off", "In Hungary, its average estimate was 49%, but 36% of patients had heart disease. So the Prediction page only shows a rough one.")
-        + finding("Switzerland is uncertain", "It has only 8 healthy patients, so one patient changes the score a lot.")
+        + finding("Two verdicts are close", "At 50%, Cleveland and Switzerland could each land on either side of the line with different patients. Switzerland has only 8 healthy patients.")
         + "</div>"
     )

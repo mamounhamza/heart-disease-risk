@@ -62,7 +62,7 @@ python3 -m venv .venv
 .venv/bin/python -m streamlit run app.py
 ```
 
-To see the results table, run `.venv/bin/python evaluate.py`. The model comparison is in `compare_models.py`, which has a note at the top for Macs where XGBoost won't load.
+To see the results table, run `.venv/bin/python evaluate.py`. To run the notebooks or the model comparison in `compare_models.py`, install `requirements-dev.txt` instead. `compare_models.py` has a note at the top for Macs where XGBoost won't load.
 
 | File | What it does |
 |---|---|

@@ -101,3 +101,17 @@ Find out whether a model trained at some hospitals still works at a hospital it 
 **Buzzer rule:** A hospital buzzes when the model gets more than 1 in 3 sick patients wrong, or more than 1 in 3 healthy patients wrong. This is a game rule we made up, not a medical standard.
 
 **The slider is only for exploring.** We still report results at 50%, because picking the best-looking line on the unseen hospitals would be leakage.
+
+## Put the calculator's main controls first (2026-12-25)
+
+**Decision:** The what-if calculator shows five main controls up front and tucks the other five under "More measurements", where they start as "not known". Its model trains on all four hospitals.
+
+**Why:** It is quick to play with and still uses the whole model.
+
+**Options not chosen:** All 10 controls at once (looks like a medical form) and two patients side by side (crowded on a phone).
+
+**Tradeoff:** Some people will miss the hidden controls. This exact model can't be tested on an unseen hospital, so the app points to the scores from the four earlier rounds.
+
+**Safeguards:** No buzzer or score on this tab, nothing is saved, filled-in values are shown, and the bars are described as patterns, not causes.
+
+**Found while building it:** At unseen hospitals, with the line at 50%, the model caught 62% of sick women (31 of 50) but 85% of sick men (390 of 459). Only 194 of the 920 patients are women. The app says this next to the calculator.

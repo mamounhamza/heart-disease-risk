@@ -42,7 +42,7 @@ You can also enter a patient's details and see the model's call, and what pushed
 3. **Train:** logistic regression, with blanks filled in using only the training patients.
 4. **Test:** each hospital takes a turn as the unseen one.
 
-[DECISIONS.md](DECISIONS.md) explains each choice, including the options I turned down.
+The [validation report](VALIDATION.md) covers the methods, results and limits on one page. [DECISIONS.md](DECISIONS.md) explains each choice, including the options I turned down.
 
 ## Limits
 
@@ -72,6 +72,7 @@ To see the results table, run `.venv/bin/python evaluate.py`. To run the noteboo
 | `splits.py` | Gives each hospital a turn as the unseen one |
 | `model.py` | Builds the model |
 | `evaluate.py` | Scores it |
+| `validation_tables.py` | Prints the results by hospital and sex for the [validation report](VALIDATION.md) |
 | `check_percentages.py` | Checks whether its percentages match reality |
 | `compare_models.py` | Compares it with XGBoost |
 | `app.py`, `prediction.py`, `hospitals.py`, `case_study.py`, `avatar.py`, `style.py` | The Streamlit app |

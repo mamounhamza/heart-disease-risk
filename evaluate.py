@@ -47,7 +47,9 @@ def unseen_risks():
         inputs, has_disease = split_inputs_and_answer(unseen)
         risk = model.predict_proba(inputs)[:, 1]
         parts.append(
-            pd.DataFrame({"hospital": hospital, "sick": has_disease, "risk": risk})
+            pd.DataFrame(
+                {"hospital": hospital, "sex": unseen["sex"], "sick": has_disease, "risk": risk}
+            )
         )
     return pd.concat(parts, ignore_index=True)
 

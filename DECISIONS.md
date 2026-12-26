@@ -179,3 +179,11 @@ With all four hospitals mixed together, the percentages looked accurate: every g
 **Options not chosen:** Copying Nintendo's Mii characters, because they aren't ours to use. Making the patient look sick or happy with the result, because that would make the prediction seem more certain than it is.
 
 **Tradeoff:** The form now updates as people type, so the result can be out of date until they press Predict. A note says so when that happens.
+
+## Write a one-page validation report (2026-12-25)
+
+**Decision:** `VALIDATION.md` reports the intended use, data, method, results by hospital and sex, and limits.
+
+**Why:** In health and biotech, how a model was tested matters as much as the model. The evidence was spread across the README, the app and this log.
+
+**Options not chosen:** Waiting until the uncertainty ranges are done. The report lists them as missing, and they can be added later. Claiming that it follows TRIPOD+AI in full, because it doesn't cover every item.

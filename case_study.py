@@ -123,4 +123,6 @@ def show_case_study():
     st.markdown(
         "[Read the full decision log on GitHub]"
         "(https://github.com/mamounhamza/heart-disease-risk/blob/main/DECISIONS.md)"
+        " · [Read the one-page validation report]"
+        "(https://github.com/mamounhamza/heart-disease-risk/blob/main/VALIDATION.md)"
     )

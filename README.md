@@ -33,7 +33,7 @@ The ranking score (AUC) is how often the model gives a sick patient a higher est
 
 ## The app
 
-You can also enter a patient's details and see the model's call, and what pushed it up or down. A case study page walks through the process and the main decisions.
+You can also enter a patient's details and see the model's call, and what pushed it up or down. A case study page walks through the process and the main decisions. The app starts in your device's light or dark mode, and the moon icon switches it.
 
 ![The app's "Prediction" page, with a form for a patient's details and the model's call beside it.](images/prediction.jpg)
 
@@ -78,7 +78,7 @@ To see the results table, run `.venv/bin/python evaluate.py`. To run the noteboo
 | `validation_tables.py` | Prints the results by hospital and sex for the [validation report](VALIDATION.md) |
 | `check_percentages.py` | Checks whether its percentages match reality |
 | `compare_models.py` | Compares it with XGBoost |
-| `app.py`, `prediction.py`, `hospitals.py`, `case_study.py`, `avatar.py`, `style.py` | The Streamlit app |
+| `app.py`, `prediction.py`, `hospitals.py`, `case_study.py`, `avatar.py`, `style.py`, `theme.py` | The Streamlit app |
 | `cleaning.ipynb`, `va_investigation.ipynb` | Notebooks that explain the cleaning and the VA results |
 
 ## Data

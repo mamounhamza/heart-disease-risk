@@ -25,8 +25,8 @@ def draw_heart(mood):
     wing = "M0 0 C-10 -20 -34 -24 -36 -10 C-37 -2 -30 2 -25 2 C-28 9 -18 14 -12 10 C-8 9 -3 6 0 0 Z"
     return f"""
   <g transform="translate(241 78)"><g class="hover">
-    <g transform="translate(-24 0)"><path class="wing" d="{wing}" fill="#DCE6FF"/></g>
-    <g transform="translate(24 0) scale(-1 1)"><path class="wing" d="{wing}" fill="#DCE6FF"/></g>
+    <g transform="translate(-24 0)"><path class="wing" d="{wing}" fill="#DCE6FF" stroke="#9DB2E3" stroke-width="1.5"/></g>
+    <g transform="translate(24 0) scale(-1 1)"><path class="wing" d="{wing}" fill="#DCE6FF" stroke="#9DB2E3" stroke-width="1.5"/></g>
     <g class="heart">
       <path d="M0 32 C-24 14 -33 3 -33 -10 C-33 -29 -9 -33 0 -17 C9 -33 33 -29 33 -10 C33 3 24 14 0 32 Z" fill="#F0475B"/>
       <path d="M-24 -11 Q-22 -19 -15 -20" fill="none" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="4" stroke-linecap="round"/>
@@ -57,8 +57,8 @@ def draw_patient(sex, age, mood):
     @media (prefers-reduced-motion: reduce) {{ .eye, .heart, .wing, .hover {{ animation: none; }} }}
   </style>
   {back}
-  <ellipse cx="92" cy="231" rx="17" ry="10" fill="#E8ECF5"/>
-  <ellipse cx="128" cy="231" rx="17" ry="10" fill="#E8ECF5"/>
+  <ellipse cx="92" cy="231" rx="17" ry="10" fill="#E8ECF5" stroke="#A9B4CC" stroke-width="1.5"/>
+  <ellipse cx="128" cy="231" rx="17" ry="10" fill="#E8ECF5" stroke="#A9B4CC" stroke-width="1.5"/>
   <path d="M82 160 Q56 168 48 188 M138 160 Q164 168 172 188" fill="none" stroke="#38BFA9" stroke-width="18" stroke-linecap="round"/>
   <circle cx="46" cy="194" r="12" fill="#D9A07A"/><circle cx="174" cy="194" r="12" fill="#D9A07A"/>
   <path d="M78 150 Q110 134 142 150 L158 214 Q110 232 62 214 Z" fill="#2BB39E"/>

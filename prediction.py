@@ -4,6 +4,7 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
+from avatar import patient_figure
 from clean import clean, load_raw
 from evaluate import LINE
 from features import CATEGORY_COLUMNS, NUMBER_COLUMNS, split_inputs_and_answer
@@ -37,6 +38,23 @@ NAMES = {
 }
 
 
+# Made-up patients, in the order the form shows its questions.
+EXAMPLES = {
+    "Lower estimate": {
+        "age": 45.0, "sex": "Female", "cp": "Partly like heart pain", "exang": "No", "thalch": 165.0,
+        "trestbps": 120.0, "chol": 210.0, "fbs": "No", "restecg": "Normal", "oldpeak": 0.0,
+    },
+    "Close call": {
+        "age": 56.0, "sex": "Male", "cp": "Pain not like heart pain", "exang": "No", "thalch": 135.0,
+        "trestbps": 130.0, "chol": 250.0, "fbs": "No", "restecg": "Normal", "oldpeak": 1.2,
+    },
+    "Higher estimate": {
+        "age": 62.0, "sex": "Male", "cp": "No chest pain", "exang": "Yes", "thalch": 115.0,
+        "trestbps": 145.0, "chol": 280.0, "fbs": "No", "restecg": "ST-T wave change", "oldpeak": 2.0,
+    },
+}
+
+
 @st.cache_resource
 def train_final_model():
     """Train on all four hospitals. Returns the model and its training inputs."""
@@ -61,20 +79,35 @@ def pushes(model, training_inputs, patient):
     return column_effects(model, patient).iloc[0] - average
 
 
-def show_percent(estimate):
-    if estimate < 0.01:
-        return "&lt;1%"
-    return "&gt;99%" if estimate > 0.99 else f"{estimate:.0%}"
+def rough_percent(estimate):
+    """Round to the nearest 5%, because the exact number isn't reliable."""
+    nearest = 5 * round(estimate * 20)
+    if nearest < 5:
+        return "under 5%"
+    if nearest > 95:
+        return "over 95%"
+    if nearest == 50 and estimate < LINE:
+        return "just under 50%"
+    return f"roughly {nearest}%"
 
 
 def result_card(estimate):
+    """Show the model's call with a rough percentage and a warning about it.
+
+    The exact percentage failed our check at an unseen hospital. See DECISIONS.md.
+    """
     says_disease = estimate >= LINE
-    call = "Model's call: heart disease" if says_disease else "Model's call: no heart disease"
+    call = "Heart disease" if says_disease else "No heart disease"
     return (
-        f'<div class="card"><div class="call {"yes" if says_disease else "no"}">{call}</div>'
-        f'<div class="muted">Model\'s estimate</div><div class="big">{show_percent(estimate)}</div>'
-        f'<div class="track"><i style="width:{estimate:.0%}"></i></div>'
-        f'<p class="muted" style="margin:12px 0 0">It says "heart disease" at {LINE:.0%} or higher.</p></div>'
+        '<div class="card"><div class="row muted" style="margin-top:0"><span>Model\'s call</span>'
+        "<span>Chance of heart disease</span></div>"
+        f'<div class="call {"yes" if says_disease else "no"}">'
+        f"<span>{call}</span><span>{rough_percent(estimate)}</span></div>"
+        '<div class="row muted"><span>Less likely</span><span>More likely</span></div>'
+        f'<div class="scale"><i style="left:{estimate:.0%}"></i></div>'
+        '<p class="muted" style="margin:14px 0 0"><b>Treat the percentage as a rough guide.</b> At '
+        "hospitals the model hadn't seen, it could be far off. In Hungary, its average estimate was "
+        "49%, but 36% of patients had heart disease.</p></div>"
     )
 
 
@@ -100,50 +133,101 @@ def pushes_card(effects, filled):
     )
 
 
-def ask_for_patient(training_inputs):
-    """Show the form and return the patient as a one-row table."""
+def current_answers():
+    """Return what the form shows right now."""
+    return {column: st.session_state[column] for column in NAMES}
 
-    def number(column, label, example, step=1.0):
-        return st.number_input(
+
+def submit():
+    """Save the form's answers, so the prediction uses them."""
+    st.session_state["submitted"] = current_answers()
+
+
+def use_example(name):
+    """Fill in the form with one of the example patients, and predict."""
+    for column, answer in EXAMPLES[name].items():
+        st.session_state[column] = answer
+    submit()
+
+
+def count_changes(answers):
+    """Return how many times the answers have changed since the page opened."""
+    if st.session_state.get("last_answers", answers) != answers:
+        st.session_state["changes"] = st.session_state.get("changes", 0) + 1
+    st.session_state["last_answers"] = answers
+    return st.session_state.get("changes", 0)
+
+
+def show_form(training_inputs):
+    """Show the questions. The Predict button saves the answers."""
+
+    def number(column, label, step=1.0):
+        st.number_input(
             label, float(training_inputs[column].min()), float(training_inputs[column].max()),
-            value=example, step=step, placeholder=NOT_KNOWN, format="%.1f" if step < 1 else "%.0f",
+            step=step, placeholder=NOT_KNOWN, format="%.1f" if step < 1 else "%.0f",
+            value=None, key=column,
         )
 
-    def choice(label, options, example=0):
-        return options[st.selectbox(label, options, index=example)]
+    def choice(column, label, options):
+        st.selectbox(label, options, key=column)
 
-    answers = {}
-    with st.form("patient"):
+    with st.container(border=True):
         st.markdown("**Patient details**")
         left, right = st.columns(2, gap="medium")
         with left:
-            answers["age"] = number("age", "Age", 54.0)
-            answers["sex"] = choice("Sex", {"Female": "Female", "Male": "Male"}, 1)
-            answers["cp"] = choice("Chest pain type", CHEST_PAIN, 3)
-            answers["exang"] = choice("Chest pain with exercise", YES_NO)
-            answers["thalch"] = number("thalch", "Maximum heart rate (exercise test)", 140.0)
+            number("age", "Age")
+            choice("sex", "Sex", ["Female", "Male"])
+            choice("cp", "Chest pain type", CHEST_PAIN)
+            choice("exang", "Chest pain with exercise", YES_NO)
+            number("thalch", "Maximum heart rate (exercise test)")
         with right:
-            answers["trestbps"] = number("trestbps", "Resting blood pressure (mm Hg)", 130.0)
-            answers["chol"] = number("chol", "Cholesterol (mg/dl)", 240.0)
-            answers["fbs"] = choice("Fasting blood sugar over 120 mg/dl", YES_NO)
-            answers["restecg"] = choice("Resting ECG", RESTING_ECG)
-            answers["oldpeak"] = number("oldpeak", "ECG change with exercise (ST depression)", 0.5, 0.1)
+            number("trestbps", "Resting blood pressure (mm Hg)")
+            number("chol", "Cholesterol (mg/dl)")
+            choice("fbs", "Fasting blood sugar over 120 mg/dl", YES_NO)
+            choice("restecg", "Resting ECG", RESTING_ECG)
+            number("oldpeak", "ECG change with exercise (ST depression)", 0.1)
         st.caption("Don't know a number? Clear the box and the model will use a typical value.")
-        st.form_submit_button("Predict", type="primary", use_container_width=True)
+        st.button("Predict", type="primary", on_click=submit, use_container_width=True)
 
-    answers = {c: np.nan if v is None else v for c, v in answers.items()}
-    patient = pd.DataFrame([answers])[NUMBER_COLUMNS + CATEGORY_COLUMNS]
+
+def to_patient(answers):
+    """Turn the form's answers into a one-row table for the model."""
+    codes = {"cp": CHEST_PAIN, "exang": YES_NO, "fbs": YES_NO, "restecg": RESTING_ECG}
+    row = {c: codes[c][a] if c in codes else a for c, a in answers.items()}
+    patient = pd.DataFrame([row])[NUMBER_COLUMNS + CATEGORY_COLUMNS]
     return patient.astype({c: float for c in NUMBER_COLUMNS} | {c: object for c in CATEGORY_COLUMNS})
 
 
 def show_prediction():
     model, training_inputs = train_final_model()
-    st.markdown("Try the example patient, or change the details and press **Predict**. Nothing is saved.")
+    if "age" not in st.session_state:
+        use_example("Close call")
+    answers = current_answers()
+
+    intro, figure = st.columns([3, 2], gap="medium", vertical_alignment="center")
+    with intro:
+        st.title("Heart Disease Predictor")
+        st.markdown(
+            "Pick an example patient, or fill in the details and press **Predict**. You'll see "
+            "whether the model thinks the patient has heart disease, and why. Nothing is saved."
+        )
+        st.caption(
+            "This model held up at only 2 of 4 new hospitals. See how it was tested in the "
+            "**Case study** tab."
+        )
+        for column, name in zip(st.columns(len(EXAMPLES)), EXAMPLES):
+            column.button(name, on_click=use_example, args=(name,), use_container_width=True)
+    with figure:
+        st.html(patient_figure(answers["sex"], answers["age"], count_changes(answers)))
+
     form, result = st.columns([3, 2], gap="medium")
     with form:
-        patient = ask_for_patient(training_inputs)
+        show_form(training_inputs)
+    patient = to_patient(st.session_state["submitted"])
     filled = [c for c in patient if patient[c].isna().iloc[0]]
     with result:
+        if answers != st.session_state["submitted"]:
+            st.caption("You've changed the details. Press **Predict** to update the result.")
         st.html(result_card(model.predict_proba(patient)[0, 1]))
         st.html(pushes_card(pushes(model, training_inputs, patient), filled))
     st.info(

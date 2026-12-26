@@ -145,3 +145,37 @@ Find out whether a model trained at some hospitals still works at a hospital it 
 With all four hospitals mixed together, the percentages looked accurate: every group was within 8 points. Checking each hospital separately is what showed the problem.
 
 **What happens next:** The app will stop showing an exact percentage.
+
+## Add a case study page to the app (2026-12-25)
+
+**Decision:** Add a page that explains the question, the process, the main decisions and what each one cost.
+
+**Why:** Visitors can see how the project was thought through, not just the final result.
+
+## Show a rough percentage instead of none (2026-12-25)
+
+**Decision:** Show a percentage next to the model's call, rounded to the nearest 5%, with a warning that it can be far off at a new hospital.
+
+**Why:** I liked having a percentage. The rule we agreed on removed the exact number, and this keeps to that while still giving visitors something concrete.
+
+**Options not chosen:** Bringing back the exact percentage (it failed our check) and showing no number at all (less useful to visitors).
+
+**Tradeoff:** Some people may still trust the number too much. Rounding doesn't fix the error, which averaged 13 points in Hungary.
+
+## Lead with the finding and make the app easier to try (2026-12-25)
+
+**Decision:** Each page has its own title and a short explanation. The case study opens with the project's question and its answer. The prediction page has three example patients, the case study has a picture of the four rounds, and the app links to my LinkedIn and GitHub.
+
+**Why:** The app looked like a standard heart disease predictor, and its main idea was hidden behind the second tab. Most visitors also won't know measurements like ST depression.
+
+**Options not chosen:** More tabs or a chatbot, because they would distract from the finding.
+
+## Add a floating model patient (2026-12-25)
+
+**Decision:** The prediction page has a cartoon patient that floats, changes with the sex and age entered, and jumps when a detail changes. A line under the title also gives the main finding.
+
+**Why:** It makes the form more fun to use and shows that the app noticed each change.
+
+**Options not chosen:** Copying Nintendo's Mii characters, because they aren't ours to use. Making the patient look sick or happy with the result, because that would make the prediction seem more certain than it is.
+
+**Tradeoff:** The form now updates as people type, so the result can be out of date until they press Predict. A note says so when that happens.

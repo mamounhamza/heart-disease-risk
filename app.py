@@ -2,21 +2,30 @@
 
 import streamlit as st
 
+from case_study import show_case_study
 from hospitals import show_hospitals
 from prediction import show_prediction
 from style import PAGE_STYLE
 
-st.set_page_config(page_title="Heart Disease Prediction", page_icon="❤️", layout="wide")
+GITHUB = "https://github.com/mamounhamza"
+LINKEDIN = "https://www.linkedin.com/in/mamounhamza"
+
+st.set_page_config(page_title="Heart Disease Predictor", page_icon="❤️", layout="wide")
 st.html(PAGE_STYLE)
 
-st.title("Heart Disease Prediction")
-st.markdown("A model trained at some hospitals, then tested at ones it has never seen.")
-
-prediction_tab, hospitals_tab = st.tabs(["Prediction", "Unseen hospitals"])
+prediction_tab, hospitals_tab, case_study_tab = st.tabs(
+    ["Prediction", "Unseen hospitals", "Case study"]
+)
 with prediction_tab:
     show_prediction()
 with hospitals_tab:
     show_hospitals()
+with case_study_tab:
+    show_case_study()
 
 st.divider()
-st.caption("A learning project, not a medical tool.")
+st.caption(
+    f"Built by Mamoun Hamza · [LinkedIn]({LINKEDIN}) · [GitHub]({GITHUB}) · "
+    f"[See the code]({GITHUB}/heart-disease-risk) · "
+    "A learning project, not a medical tool."
+)

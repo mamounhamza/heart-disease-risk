@@ -49,9 +49,10 @@ def finding(title, text):
 
 
 def show_hospitals():
-    st.subheader("Does it work at a hospital it has never seen?")
+    st.title("How It Did at Unseen Hospitals")
     st.markdown(
-        "**Sometimes.** Each score below comes from a model trained on the other three hospitals."
+        "Each score comes from a model that never saw that hospital. Move the slider to change "
+        "how sure the model must be before it says \"heart disease\"."
     )
     cutoff = st.slider(
         "Call it heart disease when the estimate is at least",
@@ -69,10 +70,11 @@ def show_hospitals():
 
     st.subheader("What I found")
     st.html(
-        '<div class="cards">'
+        '<div class="cards findings">'
         + finding("No cutoff fixes it", "Wherever you move the slider, at least two hospitals struggle.")
         + finding("Too many false alarms at the VA", "Its healthy patients look like sick patients elsewhere: older, mostly male, with lower maximum heart rates.")
         + finding("Sick women are missed more", "At 50%, the model caught 62% of sick women (31 of 50) but 85% of sick men.")
+        + finding("Its percentages are off", "In Hungary, its average estimate was 49%, but 36% of patients had heart disease. So the Prediction page only shows a rough one.")
         + finding("Switzerland is uncertain", "It has only 8 healthy patients, so one patient changes the score a lot.")
         + "</div>"
     )

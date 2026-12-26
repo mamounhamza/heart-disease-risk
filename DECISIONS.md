@@ -115,3 +115,19 @@ Find out whether a model trained at some hospitals still works at a hospital it 
 **Safeguards:** No buzzer or score on this tab, nothing is saved, filled-in values are shown, and the bars are described as patterns, not causes.
 
 **Found while building it:** At unseen hospitals, with the line at 50%, the model caught 62% of sick women (31 of 50) but 85% of sick men (390 of 459). Only 194 of the 920 patients are women. The app says this next to the calculator.
+
+## Skip "You vs the model" for now (2026-12-25)
+
+**Decision:** Leave out the guessing game and move on to the README. This changes the earlier plan to build three app features.
+
+**Why:** The board and calculator already answer the project's question. A 10-patient game would mostly be luck, and could make a project about real illness look less serious.
+
+## Replace the board game design with a clean, dark one (2026-12-25)
+
+**Decision:** Drop the operating-table theme. The app now has a dark design with two pages: a prediction form and the unseen-hospital results. All 10 measurements are on the form, and the result updates when you press Predict.
+
+**Why:** The game board looked unfinished and unpolished. This look is closer to the project that inspired this one.
+
+**What this replaces:** The operating-table board and the calculator with tucked-away controls. The "more than 1 in 3 wrong" rule stays, but now marks a hospital as "struggles" instead of making it buzz.
+
+**Left out on purpose:** Health suggestions and labels like "moderate risk", because this data can't support them.

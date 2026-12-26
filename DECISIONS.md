@@ -209,3 +209,13 @@ With all four hospitals mixed together, the percentages looked accurate: every g
 **Options not chosen:** Redrawing patients for the percentages, because it's unreliable with 8 patients. Retraining the model on every redraw, because it's slower and harder to explain.
 
 **Tradeoff:** The ranges only cover different patients at the same hospitals. They can't show how the model would do at a fifth hospital.
+
+## Add light and dark modes with our own switch (2026-12-25)
+
+**Decision:** The app starts in the light or dark mode the visitor's device uses. Clicking the moon icon switches it.
+
+**Why:** Visitors get the look they already use, and the switch is easy to find.
+
+**Options not chosen:** Upgrading Streamlit to use its built-in light and dark themes. It would be sturdier, but it needs a newer Python and hides the switch in a menu. A menu with System, Light and Dark, because one click is simpler.
+
+**Tradeoff:** The choice isn't saved, so refreshing the page goes back to the device's setting. Light mode recolors Streamlit's own parts with CSS, so a Streamlit upgrade could break it. The version is fixed in `requirements.txt`, and light mode should be checked before changing it. Light mode visitors may also see a brief dark flash while the page loads.

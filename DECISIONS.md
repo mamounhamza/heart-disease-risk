@@ -197,3 +197,15 @@ With all four hospitals mixed together, the percentages looked accurate: every g
 **Options not chosen:** A magnifying glass over the chest, which I tried and replaced with the floating heart. Crying or collapsing at a high estimate, because the estimate can be far off and heart disease is a serious subject.
 
 **Tradeoff:** A face can make the result feel more certain than it is. To limit that, the mood changes gradually, a close call looks neutral, and the face stays neutral until the prediction is up to date. The written warning stays beside the result.
+
+## Add ranges to the scores (2026-12-25)
+
+**Decision:** Each score at the unseen hospitals has a 95% range in the validation report, and the percentages have one in the app. Percentages use the Wilson method, and AUC uses 10,000 redraws of the patients.
+
+**Why:** Some groups are small. Switzerland's 62% comes from 8 healthy patients and could plausibly be anywhere from 31% to 86%.
+
+**What I found:** Hungary's pass and the VA's struggle are clear. Cleveland and Switzerland could go either way. I kept the "2 of 4" rule, because changing it after seeing the ranges would be unfair, and marked those two as close or uncertain.
+
+**Options not chosen:** Redrawing patients for the percentages, because it's unreliable with 8 patients. Retraining the model on every redraw, because it's slower and harder to explain.
+
+**Tradeoff:** The ranges only cover different patients at the same hospitals. They can't show how the model would do at a fifth hospital.

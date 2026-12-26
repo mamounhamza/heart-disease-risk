@@ -2,6 +2,8 @@
 
 **Sometimes.** I trained a model at three hospitals, tested it on a fourth, and repeated that until each hospital had been the unseen one. It held up at two hospitals and struggled at the other two. It also missed more sick women than sick men.
 
+**[Try the live app](https://heart-disease-new-hospital.streamlit.app/)** or read the [one-page validation report](VALIDATION.md).
+
 ![The app's "Unseen hospitals" page. The model holds up at Cleveland and Hungary and struggles at Switzerland and VA Long Beach.](images/unseen-hospitals.jpg)
 
 *A hospital "struggles" when the model gets more than 1 in 3 of its sick or healthy patients wrong. That's my own rule, not a medical standard.*
@@ -27,7 +29,7 @@ The ranking score (AUC) is how often the model gives a sick patient a higher est
 - **Sick women are missed more often.** The model caught 62% of sick women (31 of 50) but 85% of sick men (390 of 459). Only 194 of the 920 patients are women.
 - **Its percentages can't be trusted at a new hospital.** In Hungary, the average estimate was 49%, but 36% of patients had heart disease. With all four hospitals mixed together the percentages looked accurate, which hid the problem. That's why the app shows only a rough percentage, with a warning.
 - **A more complex model didn't help.** XGBoost averaged 0.79 at unseen hospitals and logistic regression averaged 0.81, so I kept the simpler one. I set the rule for choosing before seeing XGBoost's scores.
-- **Switzerland's result is shaky.** It has only 8 healthy patients.
+- **Two verdicts are close.** With different patients, Cleveland and Switzerland could each land on either side of my rule. The [validation report](VALIDATION.md) gives a range for every score.
 
 ## The app
 
@@ -55,7 +57,7 @@ The [validation report](VALIDATION.md) covers the methods, results and limits on
 
 ## Run it yourself
 
-You need Python 3.9. From the project folder:
+I built it with Python 3.9, and the live app runs on 3.12. From the project folder:
 
 ```bash
 python3 -m venv .venv
@@ -72,6 +74,7 @@ To see the results table, run `.venv/bin/python evaluate.py`. To run the noteboo
 | `splits.py` | Gives each hospital a turn as the unseen one |
 | `model.py` | Builds the model |
 | `evaluate.py` | Scores it |
+| `ranges.py` | Works out how much each score could vary |
 | `validation_tables.py` | Prints the results by hospital and sex for the [validation report](VALIDATION.md) |
 | `check_percentages.py` | Checks whether its percentages match reality |
 | `compare_models.py` | Compares it with XGBoost |

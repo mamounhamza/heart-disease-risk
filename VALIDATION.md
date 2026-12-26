@@ -33,16 +33,21 @@ This report follows the spirit of [TRIPOD+AI](https://www.tripod-statement.org),
 - **Preventing data leakage.** Fill-ins for blanks, scaling and category encoding were learned from the training patients only. The hospital's name wasn't an input.
 - **Comparison with familiar hospitals.** I held back 20% of patients from the training hospitals to compare with the unseen one.
 - **Model choice.** XGBoost had to beat logistic regression by a rule I set before seeing its scores. It didn't: its average AUC at unseen hospitals was 0.79, against 0.81.
+- **Ranges.** The percentages use the Wilson method, which suits small groups. The AUC ranges come from redrawing the sick and healthy patients 10,000 times.
 - **"Struggles"** means the model got more than 1 in 3 sick or healthy patients wrong. That's my own rule, not a medical standard.
 
 ## Results at unseen hospitals
 
+Square brackets show 95% ranges.
+
 | Hospital | Sick patients caught (sensitivity) | Healthy patients cleared (specificity) | AUC | AUC at familiar hospitals | Verdict |
 |---|---|---|---|---|---|
-| Cleveland | 84% (117 of 139) | 72% (119 of 165) | 0.86 | 0.88 | Holds up |
-| Hungary | 86% (91 of 106) | 74% (139 of 187) | 0.89 | 0.83 | Holds up |
-| Switzerland | 73% (84 of 115) | 62% (5 of 8) | 0.75 | 0.83 | Struggles |
-| VA Long Beach | 87% (129 of 149) | 43% (22 of 51) | 0.75 | 0.85 | Struggles |
+| Cleveland | 84% [77–89%], 117 of 139 | 72% [65–78%], 119 of 165 | 0.86 [0.82–0.90] | 0.88 | Holds up (close) |
+| Hungary | 86% [78–91%], 91 of 106 | 74% [68–80%], 139 of 187 | 0.89 [0.84–0.93] | 0.83 | Holds up |
+| Switzerland | 73% [64–80%], 84 of 115 | 62% [31–86%], 5 of 8 | 0.75 [0.54–0.93] | 0.83 | Struggles (uncertain) |
+| VA Long Beach | 87% [80–91%], 129 of 149 | 43% [31–57%], 22 of 51 | 0.75 [0.66–0.82] | 0.85 | Struggles |
+
+**How firm are the verdicts?** The line is 67% for both sick and healthy patients. Hungary's ranges stay above it, and the VA's range for healthy patients stays below it. Cleveland and Switzerland have ranges that cross it, so different patients could change their verdicts. I set the rule on the scores themselves, before calculating ranges, so I kept the verdicts and marked these two.
 
 **Do the percentages match reality (calibration)?** Not reliably. I set a limit of 10 points before checking, leaving out Switzerland because it has so few healthy patients. Hungary failed.
 
@@ -59,14 +64,15 @@ These combine the four unseen-hospital rounds.
 
 | | Sick patients caught | Healthy patients cleared | AUC |
 |---|---|---|---|
-| Women | 62% (31 of 50) | 88% (126 of 144) | 0.83 |
-| Men | 85% (390 of 459) | 60% (159 of 267) | 0.82 |
+| Women | 62% [48–74%], 31 of 50 | 88% [81–92%], 126 of 144 | 0.83 [0.75–0.90] |
+| Men | 85% [81–88%], 390 of 459 | 60% [54–65%], 159 of 267 | 0.82 [0.79–0.85] |
 
-The model ranks women about as well as men, but at the 50% line it misses more sick women and wrongly flags more healthy men. A different line might help, but I haven't tested one for each sex.
+The model ranks women about as well as men, but at the 50% line it misses more sick women and wrongly flags more healthy men. The ranges for women and men don't overlap on either score, so chance alone is unlikely to explain the gap. A different line might help, but I haven't tested one for each sex.
 
 ## Limits
 
-- **Small groups.** Switzerland has 8 healthy patients, and only 50 women in the data were sick. The scores don't have uncertainty ranges yet.
+- **Small groups.** Switzerland has 8 healthy patients, and only 50 women in the data were sick, so their ranges are wide.
+- **What the ranges leave out.** They only cover different patients at the same hospitals. They don't cover retraining the model, and they can't show how it would do at a fifth hospital.
 - **Slightly optimistic scores.** I used the unseen hospitals to compare two models, so they weren't completely untouched.
 - **Old data.** Patients and tests from the 1980s may not reflect care today.
 - **Possible data errors.** One Cleveland patient may belong to Hungary, and two pairs of patients may be duplicates. I left them in.
@@ -74,9 +80,8 @@ The model ranks women about as well as men, but at the 50% line it misses more s
 
 ## What it would need next
 
-1. Uncertainty ranges for every score.
-2. A closer look at the missed women, with more women in the data.
-3. A test on recent patients from a new hospital, with the model and its 50% line fixed beforehand.
+1. A closer look at the missed women, with more women in the data.
+2. A test on recent patients from a new hospital, with the model and its 50% line fixed beforehand.
 
 ## Reproduce it
 

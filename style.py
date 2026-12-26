@@ -2,7 +2,7 @@
 
 PAGE_STYLE = """
 <style>
-.block-container { max-width: 1120px; padding-top: 2.5rem; }
+.block-container { max-width: 1120px; padding-top: 4.5rem; }  /* Clears Streamlit's top bar on the live app. */
 h1 { font-size: clamp(1.8rem, 5vw, 2.35rem) !important; }
 .card { background: #141B2D; border: 1px solid #2A3550; border-radius: 14px;
   padding: 18px 20px; height: 100%; box-sizing: border-box; color: #E8ECF5; }
@@ -48,6 +48,7 @@ h1 { font-size: clamp(1.8rem, 5vw, 2.35rem) !important; }
 }
 .track { background: #2A3550; border-radius: 99px; height: 8px; overflow: hidden; }
 .track i { display: block; height: 100%; background: #5B9BF5; border-radius: 99px; }
+.card .range { color: #A9B4CC; font-size: 0.8rem; margin: 5px 0 0; }
 .call { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2px 12px; border-radius: 10px; padding: 10px 14px; font-weight: 700; margin-bottom: 14px; }
 .call.yes { background: #F2B035; color: #231800; }
 .call.no { background: #2BB39E; color: #04211C; }
@@ -67,9 +68,10 @@ h1 { font-size: clamp(1.8rem, 5vw, 2.35rem) !important; }
 """
 
 
-def meter(label, share):
-    """Return a labelled bar that fills from 0% to 100%."""
+def meter(label, share, low, high):
+    """Return a labelled bar that fills from 0% to 100%, with its likely range below."""
     return (
         f'<div class="row"><span>{label}</span><b>{share:.0%}</b></div>'
         f'<div class="track"><i style="width:{share:.0%}"></i></div>'
+        f'<p class="range">Likely {low:.0%} to {high:.0%}</p>'
     )

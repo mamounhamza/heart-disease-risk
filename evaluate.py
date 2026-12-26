@@ -39,5 +39,18 @@ def evaluate(make_classifier=lambda: None):
     return pd.DataFrame(rows)
 
 
+def unseen_risks():
+    """Return the model's risk for every patient while their hospital is unseen."""
+    parts = []
+    for hospital, train, _, unseen in hospital_rounds(clean(load_raw())):
+        model = build_model().fit(*split_inputs_and_answer(train))
+        inputs, has_disease = split_inputs_and_answer(unseen)
+        risk = model.predict_proba(inputs)[:, 1]
+        parts.append(
+            pd.DataFrame({"hospital": hospital, "sick": has_disease, "risk": risk})
+        )
+    return pd.concat(parts, ignore_index=True)
+
+
 if __name__ == "__main__":
     print(evaluate().round(2).to_string(index=False))

@@ -89,3 +89,15 @@ Find out whether a model trained at some hospitals still works at a hospital it 
 **Tradeoff:** Using the unseen scores to choose a model makes the chosen model's scores slightly optimistic. XGBoost also needs the OpenMP library, which some Macs don't have.
 
 **Result:** We keep logistic regression. XGBoost's average ranking score on unseen hospitals was 0.02 lower (0.79 against 0.81), and it didn't score higher at any of the four. It also failed the rule on all 12 other random draws we tried.
+
+## Build the app as an operating-table game about the model (2026-12-25)
+
+**Decision:** The Streamlit app will have three features, built one at a time: a slider that moves the line between "disease" and "no disease", a what-if calculator, and "you vs the model". The look is inspired by classic operating-table board games.
+
+**Why:** I want it to be interactive and attractive, not just a page of scores.
+
+**Limits we set:** The patient on the table is a robot that stands for the model, so nobody's health is the joke. The character and artwork are our own.
+
+**Buzzer rule:** A hospital buzzes when the model gets more than 1 in 3 sick patients wrong, or more than 1 in 3 healthy patients wrong. This is a game rule we made up, not a medical standard.
+
+**The slider is only for exploring.** We still report results at 50%, because picking the best-looking line on the unseen hospitals would be leakage.

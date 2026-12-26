@@ -131,3 +131,17 @@ Find out whether a model trained at some hospitals still works at a hospital it 
 **What this replaces:** The operating-table board and the calculator with tucked-away controls. The "more than 1 in 3 wrong" rule stays, but now marks a hospital as "struggles" instead of making it buzz.
 
 **Left out on purpose:** Health suggestions and labels like "moderate risk", because this data can't support them.
+
+## Check whether the percentages can be trusted (2026-12-25)
+
+**Decision:** Compare the model's estimates with how many patients really had heart disease at each unseen hospital, and report the result. Don't adjust the model.
+
+**Rule, agreed before seeing the result:** For Cleveland, Hungary and the VA, compare the average estimate with the share of patients who really had heart disease. If any of them is off by more than 10 percentage points, the app stops showing an exact percentage. Switzerland is reported but not in the rule, because it has only 8 healthy patients.
+
+**Options not chosen:** Correcting the percentages (the correction would be learned from familiar hospitals, so it may not help at a new one) and removing them without checking (we would never learn whether they were any good).
+
+**Result:** The percentages failed the rule. In Hungary the average estimate was 49%, but only 36% of patients had heart disease, a gap of 13 points. Cleveland was 7 points too high and the VA was within 1 point. In Switzerland the estimates were 27 points too low (66% against 93%).
+
+With all four hospitals mixed together, the percentages looked accurate: every group was within 8 points. Checking each hospital separately is what showed the problem.
+
+**What happens next:** The app will stop showing an exact percentage.

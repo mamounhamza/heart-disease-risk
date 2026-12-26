@@ -1,0 +1,5 @@
+# Everything the app needs, plus the notebooks and the XGBoost comparison.
+-r requirements.txt
+ipykernel==6.31.0
+nbconvert==7.17.2
+xgboost==2.1.4

@@ -150,11 +150,11 @@ def use_example(name):
     submit()
 
 
-def count_changes(answers):
-    """Return how many times the answers have changed since the page opened."""
-    if st.session_state.get("last_answers", answers) != answers:
+def count_changes(current):
+    """Return how many times the patient has changed since the page opened."""
+    if st.session_state.get("last_patient", current) != current:
         st.session_state["changes"] = st.session_state.get("changes", 0) + 1
-    st.session_state["last_answers"] = answers
+    st.session_state["last_patient"] = current
     return st.session_state.get("changes", 0)
 
 
@@ -203,6 +203,10 @@ def show_prediction():
     if "age" not in st.session_state:
         use_example("Close call")
     answers = current_answers()
+    patient = to_patient(st.session_state["submitted"])
+    risk = model.predict_proba(patient)[0, 1]
+    up_to_date = answers == st.session_state["submitted"]
+    changes = count_changes((answers, up_to_date))
 
     intro, figure = st.columns([3, 2], gap="medium", vertical_alignment="center")
     with intro:
@@ -218,17 +222,16 @@ def show_prediction():
         for column, name in zip(st.columns(len(EXAMPLES)), EXAMPLES):
             column.button(name, on_click=use_example, args=(name,), use_container_width=True)
     with figure:
-        st.html(patient_figure(answers["sex"], answers["age"], count_changes(answers)))
+        st.html(patient_figure(answers["sex"], answers["age"], risk if up_to_date else None, changes))
 
     form, result = st.columns([3, 2], gap="medium")
     with form:
         show_form(training_inputs)
-    patient = to_patient(st.session_state["submitted"])
     filled = [c for c in patient if patient[c].isna().iloc[0]]
     with result:
-        if answers != st.session_state["submitted"]:
+        if not up_to_date:
             st.caption("You've changed the details. Press **Predict** to update the result.")
-        st.html(result_card(model.predict_proba(patient)[0, 1]))
+        st.html(result_card(risk))
         st.html(pushes_card(pushes(model, training_inputs, patient), filled))
     st.info(
         "**This is not your risk, and it's not medical advice.** The model learned only from people "

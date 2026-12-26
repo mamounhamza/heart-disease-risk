@@ -187,3 +187,13 @@ With all four hospitals mixed together, the percentages looked accurate: every g
 **Why:** In health and biotech, how a model was tested matters as much as the model. The evidence was spread across the README, the app and this log.
 
 **Options not chosen:** Waiting until the uncertainty ranges are done. The report lists them as missing, and they can be added later. Claiming that it follows TRIPOD+AI in full, because it doesn't cover every item.
+
+## Let the patient's face follow the prediction (2026-12-25)
+
+**Decision:** The patient looks less happy as the estimate rises. A small winged heart floats beside them with the same expression. This replaces the earlier choice to keep the patient's face the same.
+
+**Why:** It makes the result easy to understand at a glance and more fun to explore.
+
+**Options not chosen:** A magnifying glass over the chest, which I tried and replaced with the floating heart. Crying or collapsing at a high estimate, because the estimate can be far off and heart disease is a serious subject.
+
+**Tradeoff:** A face can make the result feel more certain than it is. To limit that, the mood changes gradually, a close call looks neutral, and the face stays neutral until the prediction is up to date. The written warning stays beside the result.

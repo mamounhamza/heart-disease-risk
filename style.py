@@ -30,7 +30,7 @@ h1 { font-size: clamp(1.8rem, 5vw, 2.35rem) !important; }
   color: #1A0508; font-weight: 700; display: flex; align-items: center; justify-content: center; }
 .step p.muted, .step h4 + p.muted { margin: 3px 0 0; }
 .patient { text-align: center; padding-top: 34px; }
-.patient img { width: 168px; max-width: 60%; }
+.patient img { width: 352px; max-width: 100%; }
 .patient .float { animation: float 3.2s ease-in-out infinite; }
 .patient .jump { animation: jump 0.8s ease-out 1; transform-origin: 50% 100%; }
 .patient .shadow { width: 92px; height: 12px; margin: 6px auto 0; border-radius: 50%;

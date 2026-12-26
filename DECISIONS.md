@@ -75,3 +75,17 @@ Find out whether a model trained at some hospitals still works at a hospital it 
 **What we found:** Healthy VA patients look like sick patients at the other hospitals: older, mostly male, with lower maximum heart rates and more often no chest pain. Maximum heart rate is also no longer a useful clue there. Missing exercise results don't explain the false alarms.
 
 **Limits:** There are only 51 healthy VA patients, so these are likely reasons, not proof. We did not change the model, so the VA still counts as unseen.
+
+## Compare XGBoost with logistic regression (2026-12-25)
+
+**Decision:** Compare XGBoost with logistic regression, using the same columns, fill-ins and rounds.
+
+**Rule, agreed before seeing any XGBoost scores:** Keep logistic regression unless XGBoost's ranking score is at least 0.02 higher on average across the four unseen hospitals, and it isn't more than 0.02 worse at any of Cleveland, Hungary or the VA. Switzerland isn't in the second check because it has only 8 healthy patients.
+
+**Settings:** Small, cautious trees to limit memorizing. They were fixed before scoring and are not tuned on the unseen hospitals.
+
+**Options not chosen:** Random forest (needs less tuning and no download) and skipping the comparison.
+
+**Tradeoff:** Using the unseen scores to choose a model makes the chosen model's scores slightly optimistic. XGBoost also needs the OpenMP library, which some Macs don't have.
+
+**Result:** We keep logistic regression. XGBoost's average ranking score on unseen hospitals was 0.02 lower (0.79 against 0.81), and it didn't score higher at any of the four. It also failed the rule on all 12 other random draws we tried.

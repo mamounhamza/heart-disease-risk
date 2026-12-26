@@ -26,11 +26,11 @@ def score(model, patients):
     }
 
 
-def evaluate():
+def evaluate(make_classifier=lambda: None):
     """Train and score one model per round, and return a table of results."""
     rows = []
     for hospital, train, held_back, unseen in hospital_rounds(clean(load_raw())):
-        model = build_model().fit(*split_inputs_and_answer(train))
+        model = build_model(make_classifier()).fit(*split_inputs_and_answer(train))
         for group, patients in [("held back", held_back), ("unseen", unseen)]:
             rows.append(
                 {"unseen_hospital": hospital, "tested_on": group}

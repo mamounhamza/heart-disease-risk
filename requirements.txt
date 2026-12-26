@@ -2,3 +2,4 @@ ipykernel==6.31.0
 nbconvert==7.17.2
 pandas==2.3.3
 scikit-learn==1.6.1
+xgboost==2.1.4
